@@ -1,0 +1,429 @@
+{
+  "info": {
+    "_postman_id": "skill-tracker-api",
+    "name": "Acme Skills Tracker API",
+    "description": "API endpoints for managing team skills in the Acme application",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000/api",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Skills",
+      "item": [
+        {
+          "name": "Get All Skills",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/skills?per_page=15&page=1",
+              "host": ["{{base_url}}"],
+              "path": ["skills"],
+              "query": [
+                {
+                  "key": "per_page",
+                  "value": "15",
+                  "description": "Number of items per page"
+                },
+                {
+                  "key": "page",
+                  "value": "1",
+                  "description": "Page number"
+                },
+                {
+                  "key": "category",
+                  "value": "Technical",
+                  "description": "Filter by category",
+                  "disabled": true
+                },
+                {
+                  "key": "is_active",
+                  "value": "true",
+                  "description": "Filter by active status",
+                  "disabled": true
+                },
+                {
+                  "key": "min_proficiency",
+                  "value": "3",
+                  "description": "Minimum proficiency level",
+                  "disabled": true
+                },
+                {
+                  "key": "search",
+                  "value": "Laravel",
+                  "description": "Search in name and description",
+                  "disabled": true
+                },
+                {
+                  "key": "sort_by",
+                  "value": "name",
+                  "description": "Sort by field",
+                  "disabled": true
+                },
+                {
+                  "key": "sort_order",
+                  "value": "asc",
+                  "description": "Sort order (asc/desc)",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Retrieve a paginated list of skills with optional filters and search"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Skill by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/skills/1",
+              "host": ["{{base_url}}"],
+              "path": ["skills", "1"]
+            },
+            "description": "Retrieve a single skill by its ID"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Skill",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Laravel Development\",\n  \"category\": \"Technical\",\n  \"proficiency_level\": 4,\n  \"is_active\": true,\n  \"description\": \"# Laravel Framework\\n\\nProficient in building modern web applications using Laravel framework.\\n\\n## Key Skills\\n- MVC Architecture\\n- Eloquent ORM\\n- Blade Templating\\n- API Development\\n- Testing with PHPUnit/PEST\",\n  \"tags\": [\n    { \"tag\": \"PHP\" },\n    { \"tag\": \"Backend\" },\n    { \"tag\": \"Web Development\" },\n    { \"tag\": \"MVC\" }\n  ],\n  \"notes\": \"Actively used in current projects. Keeping up to date with latest Laravel versions.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/skills",
+              "host": ["{{base_url}}"],
+              "path": ["skills"]
+            },
+            "description": "Create a new skill with all required and optional fields"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Skill (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Advanced Laravel Development\",\n  \"category\": \"Technical\",\n  \"proficiency_level\": 5,\n  \"is_active\": true,\n  \"description\": \"# Expert Laravel Development\\n\\nHighly proficient in Laravel ecosystem and best practices.\\n\\n## Advanced Skills\\n- Custom Package Development\\n- Performance Optimization\\n- Security Best Practices\\n- Queue Management\\n- Broadcasting & WebSockets\",\n  \"tags\": [\n    { \"tag\": \"PHP\" },\n    { \"tag\": \"Backend\" },\n    { \"tag\": \"Expert\" },\n    { \"tag\": \"Full Stack\" }\n  ],\n  \"notes\": \"Lead developer on multiple Laravel projects.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/skills/1",
+              "host": ["{{base_url}}"],
+              "path": ["skills", "1"]
+            },
+            "description": "Update an existing skill (full update)"
+          },
+          "response": []
+        },
+        {
+          "name": "Update Skill (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"proficiency_level\": 5,\n  \"notes\": \"Updated proficiency level based on recent project work.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/skills/1",
+              "host": ["{{base_url}}"],
+              "path": ["skills", "1"]
+            },
+            "description": "Partially update an existing skill"
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Skill",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/skills/1",
+              "host": ["{{base_url}}"],
+              "path": ["skills", "1"]
+            },
+            "description": "Delete a skill (must be inactive first)"
+          },
+          "response": []
+        },
+        {
+          "name": "Archive Skill",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/skills/1/archive",
+              "host": ["{{base_url}}"],
+              "path": ["skills", "1", "archive"]
+            },
+            "description": "Archive a skill (sets is_active to false and records archived_at timestamp)"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Skills Statistics",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/skills/statistics",
+              "host": ["{{base_url}}"],
+              "path": ["skills", "statistics"]
+            },
+            "description": "Get aggregated statistics about skills including counts, averages, and distributions"
+          },
+          "response": []
+        }
+      ],
+      "description": "Endpoints for managing team skills"
+    },
+    {
+      "name": "Filters & Search Examples",
+      "item": [
+        {
+          "name": "Filter by Category (Technical)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/skills?category=Technical&per_page=20",
+              "host": ["{{base_url}}"],
+              "path": ["skills"],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "Technical"
+                },
+                {
+                  "key": "per_page",
+                  "value": "20"
+                }
+              ]
+            },
+            "description": "Get only technical skills"
+          },
+          "response": []
+        },
+        {
+          "name": "Filter Active Skills",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/skills?is_active=true",
+              "host": ["{{base_url}}"],
+              "path": ["skills"],
+              "query": [
+                {
+                  "key": "is_active",
+                  "value": "true"
+                }
+              ]
+            },
+            "description": "Get only active skills"
+          },
+          "response": []
+        },
+        {
+          "name": "Filter by Minimum Proficiency",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/skills?min_proficiency=4",
+              "host": ["{{base_url}}"],
+              "path": ["skills"],
+              "query": [
+                {
+                  "key": "min_proficiency",
+                  "value": "4"
+                }
+              ]
+            },
+            "description": "Get skills with proficiency level 4 or higher (Advanced & Expert)"
+          },
+          "response": []
+        },
+        {
+          "name": "Search Skills",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/skills?search=Laravel",
+              "host": ["{{base_url}}"],
+              "path": ["skills"],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "Laravel"
+                }
+              ]
+            },
+            "description": "Search for skills containing 'Laravel' in name or description"
+          },
+          "response": []
+        },
+        {
+          "name": "Combined Filters",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/skills?category=Technical&is_active=true&min_proficiency=3&sort_by=name&sort_order=asc",
+              "host": ["{{base_url}}"],
+              "path": ["skills"],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "Technical"
+                },
+                {
+                  "key": "is_active",
+                  "value": "true"
+                },
+                {
+                  "key": "min_proficiency",
+                  "value": "3"
+                },
+                {
+                  "key": "sort_by",
+                  "value": "name"
+                },
+                {
+                  "key": "sort_order",
+                  "value": "asc"
+                }
+              ]
+            },
+            "description": "Get active technical skills with proficiency >= 3, sorted by name"
+          },
+          "response": []
+        }
+      ],
+      "description": "Examples of different filter and search combinations"
+    }
+  ]
+}
